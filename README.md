@@ -11,7 +11,11 @@ This project is written in Python and built on top of:
 - **Tkinter & Pillow** — desktop preview window, live brow-raise meter, sensitivity/cooldown sliders, and target window picker
 - **Windows `user32` `SendInput` API** (`ctypes`) — native mouse-wheel (`MOUSEEVENTF_WHEEL`), `Down Arrow` key events, and `EnumWindows` / `SetForegroundWindow` window targeting
 
-## Setup
+## Download (Windows `.exe`)
+
+Download the standalone Windows executable (`ibro-scroller.exe`) from the [Releases](https://github.com/VIshwas8977/ibro-scroller/releases) page — no Python installation required.
+
+## Setup (From Source)
 
 ```bash
 pip install -r requirements.txt

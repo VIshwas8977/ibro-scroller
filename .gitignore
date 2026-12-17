@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 *.task
 .DS_Store
+build/
+dist/
+*.spec
+
