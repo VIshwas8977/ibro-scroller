@@ -20,8 +20,18 @@ Hands-free Shorts & Reels scroller for Windows that tracks your face through you
 
 Choose **either** option below (you do not need both):
 
-- **Option 1 - Installer ([`setup.exe`](setup.exe))**: Download and run `setup.exe` from this repository (or [Releases](https://github.com/VIshwas8977/ibro-scroller/releases)). It already includes the app, installs all dependencies (`mediapipe`, `opencv-python`, `Pillow`, `face_landmarker.task`), and creates the **ibro-scroller** Desktop shortcut.
-- **Option 2 - Portable App ([`ibro-scroller.exe`](https://github.com/VIshwas8977/ibro-scroller/releases/tag/v1.0.0))**: Download `ibro-scroller.exe` from [Releases v1.0.0](https://github.com/VIshwas8977/ibro-scroller/releases/tag/v1.0.0) and double-click it to run with zero setup.
+- **Option 1 - Portable App ([`ibro-scroller.exe`](https://github.com/VIshwas8977/ibro-scroller/releases/latest))**: Download the standalone `ibro-scroller.exe` from the [latest Release](https://github.com/VIshwas8977/ibro-scroller/releases/latest) (v1.1.0) and double-click it to run with zero setup. The face tracking model is bundled inside the EXE, so no Python installation is required.
+- **Option 2 - Installer ([`setup.exe`](setup.exe))**: Download and run `setup.exe` from this repository. It installs Python dependencies (`mediapipe`, `opencv-python`, `Pillow`, `face_landmarker.task`) and creates the **ibro-scroller** Desktop shortcut.
+
+## Build the EXE from source
+
+Requirements: Windows, Python 3.10+ and `pip install -r requirements.txt pyinstaller`, plus `face_landmarker.task` in the repo folder (it is downloaded automatically the first time you run `eyebrow_scroller.py`).
+
+```bat
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name ibro-scroller --add-data "face_landmarker.task;." --collect-all mediapipe eyebrow_scroller.py
+```
+
+Or just run `build_exe.bat`. The standalone executable is written to `dist\ibro-scroller.exe`.
 
 ## Usage
 

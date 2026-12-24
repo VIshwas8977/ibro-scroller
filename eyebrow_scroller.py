@@ -21,6 +21,7 @@ Features:
 import ctypes
 import ctypes.wintypes as wintypes
 import os
+import sys
 import time
 import urllib.request
 import tkinter as tk
@@ -32,7 +33,21 @@ from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision as mp_vision
 from PIL import Image, ImageTk
 
-MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "face_landmarker.task")
+
+def _resolve_model_path():
+    """Locate face_landmarker.task in both script mode and frozen EXE mode."""
+    if getattr(sys, "frozen", False):
+        # PyInstaller onefile: bundled resources live in sys._MEIPASS.
+        meipass = getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
+        bundled = os.path.join(meipass, "face_landmarker.task")
+        if os.path.exists(bundled):
+            return bundled
+        # Fall back to a copy next to the EXE (downloaded on first run if needed).
+        return os.path.join(os.path.dirname(sys.executable), "face_landmarker.task")
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "face_landmarker.task")
+
+
+MODEL_PATH = _resolve_model_path()
 MODEL_URL = (
     "https://storage.googleapis.com/mediapipe-models/face_landmarker/"
     "face_landmarker/float16/1/face_landmarker.task"
